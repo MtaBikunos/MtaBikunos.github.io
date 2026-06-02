@@ -1,0 +1,305 @@
+/* =====================================================
+ * 隠り沼 · 自定义样式
+ * 二次元 · 成熟 · 科技感
+ * ===================================================== */
+
+:root {
+  --hkr-pink:    #ff7ac6;
+  --hkr-cyan:    #7ac6ff;
+  --hkr-purple:  #a78bfa;
+  --hkr-deep:    #1a1a2e;
+  --hkr-glow:    0 0 12px rgba(255, 122, 198, .55), 0 0 24px rgba(122, 198, 255, .35);
+  --hkr-grid:    rgba(122, 198, 255, .08);
+  --hkr-scan:    rgba(255, 122, 198, .15);
+  --hkr-font-cn: 'Long Cang', 'LXGW WenKai', 'Microsoft YaHei', system-ui, sans-serif;
+  --hkr-font-en: 'Orbitron', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- 全站背景：网格 + 噪点 ---------- */
+#web_bg::after,
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--hkr-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hkr-grid) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px;
+  mix-blend-mode: overlay;
+  opacity: .35;
+}
+
+/* ---------- 站点标题：渐变 + 微辉光 ---------- */
+#site-name,
+#site_title,
+#name-container .site-name,
+#name-container .site-subtitle {
+  font-family: var(--hkr-font-en), var(--hkr-font-cn);
+  background: linear-gradient(120deg, #fff 0%, var(--hkr-pink) 40%, var(--hkr-cyan) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: var(--hkr-glow);
+  letter-spacing: .12em;
+}
+
+#site-subtitle {
+  font-family: var(--hkr-font-en);
+  letter-spacing: .25em;
+  opacity: .9;
+}
+
+/* ---------- 顶部导航：玻璃质感 ---------- */
+#page-header.nav-fixed #nav,
+#nav {
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background: rgba(20, 22, 40, .35) !important;
+  border-bottom: 1px solid rgba(255, 122, 198, .25);
+  transition: background .3s ease, border-color .3s ease;
+}
+
+[data-theme='dark'] #page-header.nav-fixed #nav,
+[data-theme='dark'] #nav {
+  background: rgba(10, 10, 20, .55) !important;
+}
+
+#nav a:hover {
+  color: var(--hkr-pink) !important;
+  text-shadow: 0 0 8px rgba(255, 122, 198, .65);
+}
+
+/* ---------- 文章卡片：赛博边框 + 扫光 ---------- */
+.recent-post-item,
+#aside-content .card-widget,
+#post .post-content,
+#article-container,
+.layout > div:first-child > div {
+  position: relative;
+}
+
+.recent-post-item {
+  overflow: hidden;
+  border: 1px solid rgba(255, 122, 198, .18);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, .08),
+    inset 0 0 0 1px rgba(122, 198, 255, .08);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.recent-post-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, var(--hkr-scan) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform .8s ease;
+  z-index: 1;
+}
+
+.recent-post-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--hkr-pink);
+  box-shadow:
+    0 10px 30px rgba(255, 122, 198, .2),
+    0 0 0 1px rgba(255, 122, 198, .35);
+}
+
+.recent-post-item:hover::before {
+  transform: translateX(110%);
+}
+
+/* 卡片角标装饰 */
+.recent-post-item::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--hkr-pink);
+  border-right: 2px solid var(--hkr-pink);
+  opacity: .7;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- 侧边栏卡片：磨砂玻璃 ---------- */
+#aside-content .card-widget {
+  background: rgba(255, 255, 255, .65) !important;
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 122, 198, .15);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+}
+
+[data-theme='dark'] #aside-content .card-widget {
+  background: rgba(20, 22, 40, .55) !important;
+  border-color: rgba(122, 198, 255, .2);
+}
+
+/* ---------- 头像：环形扫光 ---------- */
+#card-info .author-info__sayhi,
+#card-info .avatar-img {
+  border: 2px solid transparent !important;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from 0deg, var(--hkr-pink), var(--hkr-cyan), var(--hkr-purple), var(--hkr-pink)) border-box;
+  animation: hkr-spin 6s linear infinite;
+  border-radius: 50%;
+}
+
+[data-theme='dark'] #card-info .avatar-img {
+  background:
+    linear-gradient(#1a1a2e, #1a1a2e) padding-box,
+    conic-gradient(from 0deg, var(--hkr-pink), var(--hkr-cyan), var(--hkr-purple), var(--hkr-pink)) border-box;
+}
+
+@keyframes hkr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 链接 hover：下划线渐显 ---------- */
+#article-container a:not(.headerlink):not(.btn):not(.fancybox) {
+  position: relative;
+  background-image: linear-gradient(90deg, var(--hkr-pink), var(--hkr-cyan));
+  background-size: 0 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .3s ease, color .3s ease;
+}
+
+#article-container a:not(.headerlink):not(.btn):not(.fancybox):hover {
+  background-size: 100% 2px;
+  color: var(--hkr-pink) !important;
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hkr-pink), var(--hkr-cyan));
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, .04);
+}
+
+/* ---------- 选中文本 ---------- */
+::selection {
+  background: var(--hkr-pink);
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, .5);
+}
+
+/* ---------- 引用块：左侧霓虹竖条 ---------- */
+#article-container blockquote {
+  position: relative;
+  border-left: 4px solid var(--hkr-pink) !important;
+  background: linear-gradient(90deg, rgba(255, 122, 198, .08), transparent) !important;
+  box-shadow: -4px 0 12px rgba(255, 122, 198, .15);
+}
+
+/* ---------- 代码块：赛博边框 ---------- */
+#article-container figure.highlight,
+#article-container pre {
+  border-radius: 10px;
+  border: 1px solid rgba(122, 198, 255, .25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  background: #0d1117 !important;
+}
+
+#article-container code {
+  background: rgba(255, 122, 198, .12);
+  color: var(--hkr-pink);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* ---------- 文章标题序号风格化 ---------- */
+#article-container h1::before,
+#article-container h2::before,
+#article-container h3::before {
+  color: var(--hkr-pink) !important;
+  text-shadow: 0 0 6px rgba(255, 122, 198, .5);
+}
+
+/* ---------- 页脚：数据流装饰 ---------- */
+#footer {
+  position: relative;
+}
+
+#footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--hkr-pink), var(--hkr-cyan), transparent);
+  animation: hkr-flow 4s linear infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes hkr-flow {
+  0%   { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+#footer-wrap {
+  font-family: var(--hkr-font-en);
+  letter-spacing: .08em;
+}
+
+/* ---------- 公告卡片：科技感图标 ---------- */
+.card-announcement-content {
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 6px 4px;
+}
+
+.card-announcement-content b {
+  color: var(--hkr-pink);
+  text-shadow: 0 0 6px rgba(255, 122, 198, .35);
+}
+
+/* ---------- 标签云 ---------- */
+.card-tag-cloud a {
+  transition: all .3s ease;
+}
+
+.card-tag-cloud a:hover {
+  color: var(--hkr-pink) !important;
+  text-shadow: 0 0 8px rgba(255, 122, 198, .55);
+  transform: translateY(-2px);
+}
+
+/* ---------- 翻页按钮 ---------- */
+#pagination .page-number,
+#pagination .extend {
+  border: 1px solid rgba(255, 122, 198, .35);
+  background: rgba(255, 255, 255, .7);
+  transition: all .3s ease;
+}
+
+#pagination .page-number.current,
+#pagination .page-number:hover {
+  background: linear-gradient(120deg, var(--hkr-pink), var(--hkr-cyan)) !important;
+  color: #fff !important;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(255, 122, 198, .35);
+}
+
+/* ---------- 移动端微调 ---------- */
+@media screen and (max-width: 768px) {
+  #site-name,
+  #site_title {
+    font-size: 1.6em !important;
+  }
+  body::before {
+    background-size: 24px 24px, 24px 24px;
+  }
+}
